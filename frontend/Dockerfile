@@ -12,7 +12,7 @@ RUN npm run build
 # nginx-unprivileged runs the master process as UID 101 (non-root) and listens
 # on 8080, so the container can satisfy the "restricted" Pod Security Standard
 # (runAsNonRoot, no NET_BIND_SERVICE capability, read-only root filesystem).
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
