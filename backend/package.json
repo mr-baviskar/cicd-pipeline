@@ -27,7 +27,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "^0.53.0",
     "@opentelemetry/instrumentation-express": "^0.44.0",
     "@opentelemetry/instrumentation-http": "^0.53.0",
-    "@opentelemetry/resources": "^1.26.0",
+    "@opentelemetry/resources": "^3.2.0",
     "@opentelemetry/sdk-node": "^0.53.0",
     "@opentelemetry/semantic-conventions": "^1.27.0",
     "@prisma/client": "^5.22.0",
