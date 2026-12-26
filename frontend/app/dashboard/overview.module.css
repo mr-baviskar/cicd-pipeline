@@ -1,0 +1,237 @@
+.lastUpdated {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.pulseOk {
+  background: var(--success);
+  box-shadow: 0 0 0 0 var(--success);
+  animation: pulse 2s infinite;
+}
+
+.pulseErr {
+  background: var(--danger);
+}
+
+.pulsePending {
+  background: var(--warning);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseOk {
+    animation: none;
+  }
+}
+
+/* --- Status cards ------------------------------------------------------- */
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.metricLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.metricIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.metricValue {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.metricNote {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  min-height: 20px;
+}
+
+.statusValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.25rem;
+}
+
+.statusIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.monoValue {
+  font-family: var(--font-mono);
+}
+
+.targetUrl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.sparkline {
+  width: 100%;
+  height: 24px;
+  margin-top: var(--space-1);
+  overflow: visible;
+}
+
+/* --- Tones -------------------------------------------------------------- */
+.tone_neutral {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+.tone_accent {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.tone_success {
+  background: var(--success-tint);
+  color: var(--success-text);
+}
+
+.tone_warning {
+  background: var(--warning-tint);
+  color: var(--warning-text);
+}
+
+.tone_danger {
+  background: var(--danger-tint);
+  color: var(--danger-text);
+}
+
+.tone_info {
+  background: var(--info-tint);
+  color: var(--info-text);
+}
+
+/* --- Recent requests ---------------------------------------------------- */
+.recent {
+  margin-bottom: var(--space-6);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: calc(-1 * var(--space-2)) 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.monoCell {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.endpoint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .statusGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .metricValue {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .statusGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

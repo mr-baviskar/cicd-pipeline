@@ -1,0 +1,96 @@
+name: PR · CI
+
+# Pull-request validation: lint, tests + coverage, image build/scan/SBOM,
+# security scans and Terraform plan. Runs on every PR targeting main.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-ci:
+    name: Node CI (${{ matrix.service }})
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend]
+    uses: ./.github/workflows/reusable-node-ci.yml
+    with:
+      working-directory: ${{ matrix.service }}
+
+  frontend-ci:
+    name: Frontend lint · typecheck · test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm run test
+        env:
+          NODE_ENV: test
+
+  docker:
+    name: Docker (${{ matrix.service }})
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, frontend]
+    uses: ./.github/workflows/reusable-docker-build.yml
+    with:
+      service: ${{ matrix.service }}
+
+  security:
+    name: Security scans
+    uses: ./.github/workflows/reusable-security.yml
+
+  kubernetes:
+    name: Kubernetes validate
+    uses: ./.github/workflows/reusable-k8s-validate.yml
+
+  terraform:
+    name: Terraform (${{ matrix.environment }})
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, staging, prod]
+    uses: ./.github/workflows/reusable-terraform-plan.yml
+    with:
+      environment: ${{ matrix.environment }}
+    secrets: inherit
+
+  integration:
+    name: Integration (docker compose)
+    uses: ./.github/workflows/reusable-integration.yml
+
+  load-test:
+    name: Load test (k6 smoke)
+    uses: ./.github/workflows/reusable-load-test.yml
+    with:
+      scenario: smoke

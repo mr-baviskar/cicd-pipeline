@@ -1,0 +1,115 @@
+# Network segmentation (defence in depth).
+#
+# Strategy: deny all ingress by default, then selectively allow the only flows
+# the application actually needs:
+#   - the ingress controller -> frontend (public edge)
+#   - the ingress controller -> backend  (api.local / direct API access)
+#   - the frontend           -> backend  (same-origin API calls from the SPA)
+#   - the observability ns   -> backend  (Prometheus scraping /metrics)
+#
+# Egress is intentionally left unrestricted here. Tightening egress requires
+# allowing DNS (kube-dns), the managed database (RDS in the VPC) and the OTLP
+# collector, which is environment specific; see docs/security.md for a ready
+# to use egress policy once those CIDRs/namespaces are known.
+#
+# NOTE: the `kubernetes.io/metadata.name` namespace labels below are set
+# automatically by Kubernetes (>= 1.21). If your ingress controller or the
+# observability stack live in differently-named namespaces, update the labels.
+---
+# 1. Default deny: every pod in the namespace rejects all inbound traffic
+#    unless a more specific policy below explicitly allows it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  labels:
+    app.kubernetes.io/component: network-policy
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+---
+# 2. Frontend: reachable only from the ingress controller on port 8080.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-inbound
+  labels:
+    app: frontend
+    app.kubernetes.io/component: network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+# 3. Backend: reachable only from the frontend, the ingress controller and the
+#    observability namespace, and only on the application port (3000).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-inbound
+  labels:
+    app: backend
+    app.kubernetes.io/component: network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        # Same-namespace frontend pods (Service -> backend:80 -> pod:3000).
+        - podSelector:
+            matchLabels:
+              app: frontend
+        # Public API entrypoint via the ingress controller (api.local).
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 3000
+    - from:
+        # Prometheus scrapes /metrics from the observability stack.
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+      ports:
+        - protocol: TCP
+          port: 3000
+---
+# 4. Postgres (dev overlay only): only the backend may connect on 5432.
+#    In staging/prod the database is managed (RDS) and this policy matches no
+#    pods, so it is a harmless no-op there.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-inbound
+  labels:
+    app: postgres
+    app.kubernetes.io/component: network-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: postgres
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: backend
+      ports:
+        - protocol: TCP
+          port: 5432

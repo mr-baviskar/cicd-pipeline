@@ -1,0 +1,8 @@
+# Frontend build output
+/.next/
+/out/
+/coverage/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

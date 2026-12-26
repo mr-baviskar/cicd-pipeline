@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cicd-pipeline
+
+resources:
+  - ../../base
+  - postgres.yaml
+
+patches:
+  - path: patch-dev.yaml
+
+images:
+  - name: ghcr.io/mr-baviskar/cicd-pipeline-backend
+    newTag: dev
+  - name: ghcr.io/mr-baviskar/cicd-pipeline-frontend
+    newTag: dev

@@ -1,0 +1,16 @@
+# Default owner for everything in the repository.
+*                       @mr-baviskar
+
+# Application code
+/backend/               @mr-baviskar
+/frontend/              @mr-baviskar
+
+# Delivery, infrastructure and policy — changes here need the most scrutiny.
+/.github/               @mr-baviskar
+/deploy/                @mr-baviskar
+/terraform/             @mr-baviskar
+
+# Security- and governance-sensitive files.
+/SECURITY.md            @mr-baviskar
+/CONTRIBUTING.md        @mr-baviskar
+/docs/security.md       @mr-baviskar

@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cicd-pipeline
+
+resources:
+  - ../../base
+  # ESO-managed Secret sourced from AWS Secrets Manager (replaces the base
+  # placeholder, which is deleted by the patch below).
+  - external-secret.yaml
+
+patches:
+  - path: patch-prod.yaml
+  # Drop the base placeholder Secret so External Secrets Operator owns
+  # `backend-secret` in production.
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: backend-secret
+
+images:
+  - name: ghcr.io/mr-baviskar/cicd-pipeline-backend
+    newTag: "1.0.0"
+  - name: ghcr.io/mr-baviskar/cicd-pipeline-frontend
+    newTag: "1.0.0"

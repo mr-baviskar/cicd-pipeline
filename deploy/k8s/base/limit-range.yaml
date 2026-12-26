@@ -1,0 +1,30 @@
+# Defaults + bounds for containers that do not declare resources, and a hard
+# ceiling so a single container cannot request more than a node can offer.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cicd-pipeline-limits
+  labels:
+    app.kubernetes.io/part-of: cicd-pipeline
+spec:
+  limits:
+    - type: Container
+      # Applied when a container omits `resources`.
+      default:
+        cpu: 200m
+        memory: 256Mi
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      # Hard ceilings per container.
+      max:
+        cpu: "2"
+        memory: 2Gi
+      min:
+        cpu: 10m
+        memory: 16Mi
+    - type: PersistentVolumeClaim
+      max:
+        storage: 20Gi
+      min:
+        storage: 1Gi

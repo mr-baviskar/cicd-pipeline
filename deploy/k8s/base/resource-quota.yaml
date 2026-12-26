@@ -1,0 +1,27 @@
+# Namespace guard-rails: cap the total resources the namespace can consume so a
+# runaway rollout or a compromised workload cannot starve the cluster.
+#
+# Sized for: 2 backend replicas (bursting to the HPA max of 6) + 2 frontend
+# replicas + the dev Postgres pod, with headroom for the observability sidecars.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: cicd-pipeline-quota
+  labels:
+    app.kubernetes.io/part-of: cicd-pipeline
+spec:
+  hard:
+    # Compute
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    # Object counts
+    pods: "40"
+    services: "10"
+    services.loadbalancers: "2"
+    services.nodeports: "0"
+    persistentvolumeclaims: "4"
+    secrets: "20"
+    configmaps: "20"
+    replicationcontrollers: "10"

@@ -1,0 +1,555 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* SmoothUI (Motion + shadcn) sits on top of the existing token palette.
+   Dark mode is driven by [data-theme='dark'] on <html> (see app/layout.tsx),
+   so the `dark:` variant is rewritten to match that hook instead of `.dark`. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Map shadcn semantic tokens onto the DevSecOps variables defined below so
+   SmoothUI/shadcn components (bg-background, text-muted-foreground, bg-primary,
+   border-border, ring-ring …) render with the platform's design system. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-strong);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-strong);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text-strong);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-contrast);
+  --color-secondary: var(--bg-muted);
+  --color-secondary-foreground: var(--text-strong);
+  --color-muted: var(--bg-muted);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-muted);
+  --color-accent-foreground: var(--text-strong);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  /* SmoothUI button palette — aliases onto the platform accent. */
+  --color-brand: var(--accent);
+  --color-brand-secondary: var(--accent-hover);
+  --color-brand-ink: var(--accent);
+  --color-on-brand: var(--accent-contrast);
+  --color-smooth-900: var(--text-strong);
+  --color-destructive-fg: #ffffff;
+  --color-brand-light: var(--brand-light, oklch(0.78 0.15 352.53));
+  --color-brand-lighter: var(--brand-lighter, oklch(0.85 0.1 352.53));
+  --color-btn-drop: var(--btn-drop, rgb(0 0 0 / 0.4));
+  --color-btn-sheen: var(--btn-sheen, rgb(255 255 255 / 0.2));
+  --color-destructive-edge: var(--destructive-edge, #f61418);
+  --color-destructive-hover: var(--destructive-hover, color-mix(in oklab, var(--color-destructive) 85%, black));
+  --color-destructive-top: var(--destructive-top, #fd4b4e);
+  --color-scan-core: var(--scan-core, oklch(0.625565 0.193340 23.02607));
+  --color-scan-glow: var(--scan-glow, oklch(0.712800 0.164615 20.81758));
+  --color-scan-mid: var(--scan-mid, oklch(0.843381 0.073251 18.71675));
+  --color-scan-tail: var(--scan-tail, oklch(0.913253 0.041373 17.93498));
+  --color-amber: var(--amber);
+  --color-amber-fg: var(--amber-fg);
+  --color-amber-hover: var(--amber-hover);
+  --color-amber-ink: var(--amber-ink);
+  --color-blue: var(--blue);
+  --color-blue-fg: var(--blue-fg);
+  --color-blue-hover: var(--blue-hover);
+  --color-blue-ink: var(--blue-ink);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-green: var(--green);
+  --color-green-fg: var(--green-fg);
+  --color-green-hover: var(--green-hover);
+  --color-green-ink: var(--green-ink);
+  --color-info-foreground: var(--info-foreground);
+  --color-success-foreground: var(--success-foreground);
+  --color-thumb: var(--thumb);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-smooth-50: var(--smooth-50);
+  --color-smooth-100: var(--smooth-100);
+  --color-smooth-200: var(--smooth-200);
+  --color-smooth-300: var(--smooth-300);
+  --color-smooth-400: var(--smooth-400);
+  --color-smooth-500: var(--smooth-500);
+  --color-smooth-600: var(--smooth-600);
+  --color-smooth-700: var(--smooth-700);
+  --color-smooth-800: var(--smooth-800);
+  --color-smooth-950: var(--smooth-950);
+  --color-smooth-1000: var(--smooth-1000);
+  --color-color-destructive-hover: var(--color-destructive-hover);
+}
+
+/* --- SmoothUI token utilities (from https://smoothui.dev/r/tokens.json) ---- */
+@utility focus-ring {
+  &:focus-visible {
+    @apply ring-[3px] ring-ring/80;
+  }
+}
+
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    @apply ring-[3px] ring-ring/80;
+  }
+}
+
+@utility state-transition {
+  @apply transition-[background-color,border-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none;
+}
+
+@utility overlay-surface {
+    color-scheme: dark;
+    --overlay: oklch(0.4 0 0);
+    --overlay-fg: oklch(0.97 0 0);
+    --overlay-raised: oklch(0.47 0 0);
+    --accent-foreground: oklch(0.99 0 0);
+    --amber-ink: oklch(0.86 0.14 80);
+    --blue-ink: oklch(0.8 0.11 256);
+    --brand-ink: oklch(0.82 0.13 352.53);
+    --destructive: oklch(0.8 0.13 22);
+    --destructive-fg: oklch(0.2 0 0);
+    --destructive-ink: var(--destructive);
+    --green-ink: oklch(0.82 0.15 152);
+    --input: oklch(1 0 0 / 0.16);
+    --muted-foreground: oklch(0.82 0 0);
+    --popover: var(--overlay);
+    --popover-foreground: var(--overlay-fg);
+    --ring: oklch(0.82 0 0);
+    --secondary: var(--overlay-raised);
+    --secondary-foreground: oklch(0.92 0 0);
+    --accent: var(--overlay-raised);
+    --background: var(--overlay-raised);
+    --border: oklch(1 0 0 / 0.1);
+    --card: var(--overlay-raised);
+    --card-foreground: var(--overlay-fg);
+    --foreground: var(--overlay-fg);
+    --muted: var(--overlay-raised);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-amber-ink: var(--amber-ink);
+    --color-background: var(--background);
+    --color-blue-ink: var(--blue-ink);
+    --color-border: var(--border);
+    --color-brand-ink: var(--brand-ink);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-destructive-fg: var(--destructive-fg);
+    --color-destructive-ink: var(--destructive-ink);
+    --color-foreground: var(--foreground);
+    --color-green-ink: var(--green-ink);
+    --color-input: var(--input);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-ring: var(--ring);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.18), 0 4px 8px -4px oklch(0 0 0 / 0.2), 0 16px 32px -8px oklch(0 0 0 / 0.32);
+
+  @variant dark {
+    --overlay: oklch(0.29 0 0);
+    --overlay-raised: oklch(0.36 0 0);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      0 0 0 1px oklch(0 0 0 / 0.5),
+      0 16px 32px -8px oklch(0 0 0 / 0.6);
+  }
+  @variant dark {
+    --overlay: oklch(0.29 0 0);
+    --overlay-raised: oklch(0.36 0 0);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.5), 0 16px 32px -8px oklch(0 0 0 / 0.6);
+  }
+}
+
+/* ============================================================================
+   DevSecOps Platform Dashboard — global styles & design tokens
+   Neutral surfaces · monochrome accent · green/amber/red reserved for status.
+   Light + dark themes driven entirely by CSS variables on <html data-theme>.
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces ------------------------------------------------------- */
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-muted: #f4f4f5;
+  --surface: #ffffff;
+  --surface-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-subtle: #eeeeee;
+
+  /* --- Text ----------------------------------------------------------- */
+  --text: #3f3f46;
+  --text-strong: #09090b;
+  --text-muted: #71717a;
+  --text-inverse: #ffffff;
+
+  /* --- Accent (monochrome — black on white) --------------------------- */
+  --accent: #09090b;
+  --accent-hover: #27272a;
+  --accent-active: #3f3f46;
+  --accent-tint: #f4f4f5;
+  --accent-tint-strong: #e4e4e7;
+  --accent-contrast: #ffffff;
+  --accent-ring: rgba(9, 9, 11, 0.28);
+
+  /* --- Status: success (green) --------------------------------------- */
+  --success: #16a34a;
+  --success-tint: #dcfce7;
+  --success-text: #15803d;
+  --success-border: #bbf7d0;
+  /* --- Status: warning (amber) --------------------------------------- */
+  --warning: #d97706;
+  --warning-tint: #fef3c7;
+  --warning-text: #b45309;
+  --warning-border: #fde68a;
+  /* --- Status: danger (red) ------------------------------------------ */
+  --danger: #dc2626;
+  --danger-tint: #fee2e2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+  /* --- Status: info (neutral) ---------------------------------------- */
+  --info: #52525b;
+  --info-tint: #f4f4f5;
+  --info-text: #3f3f46;
+  --info-border: #e4e4e7;
+
+  /* --- Spacing (8px grid) -------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* --- Radii ---------------------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* --- Shadows (subtle) ---------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 10px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -3px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.22);
+
+  /* --- Layout --------------------------------------------------------- */
+  --sidebar-width: 264px;
+  --topbar-height: 64px;
+  --bottomnav-height: 60px;
+  --content-max: 1360px;
+
+  /* --- Z-index -------------------------------------------------------- */
+  --z-skip: 500;
+  --z-topbar: 100;
+  --z-bottomnav: 100;
+  --z-drawer: 250;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* --- Motion --------------------------------------------------------- */
+  --transition: 160ms ease;
+
+  /* --- Fonts (populated by next/font in layout.tsx) ------------------- */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo,
+    monospace;
+  --amber: oklch(0.77 0.16 75);
+  --amber-fg: oklch(0.16 0 0);
+  --amber-hover: oklch(0.71 0.17 70);
+  --amber-ink: oklch(0.5 0.12 75);
+  --blue: oklch(0.56 0.2 256);
+  --blue-fg: #fff;
+  --blue-hover: oklch(0.5 0.2 256);
+  --blue-ink: oklch(0.5 0.2 256);
+  --brand-ink: oklch(0.54 0.2 352.53);
+  --chart-1: var(--color-brand-secondary);
+  --chart-2: oklch(0.52 0.19 258);
+  --chart-3: oklch(0.68 0.16 58);
+  --chart-4: oklch(0.6 0.1 195);
+  --chart-5: oklch(0.42 0.15 300);
+  --chart-6: oklch(0.5 0.09 140);
+  --destructive-fg: #fff;
+  --destructive-ink: oklch(0.5 0.2 27);
+  --green: oklch(0.7 0.17 152);
+  --green-fg: oklch(0.16 0 0);
+  --green-hover: oklch(0.64 0.18 152);
+  --green-ink: oklch(0.5 0.14 152);
+  --info-foreground: #fff;
+  --success-foreground: oklch(0.16 0 0);
+  --thumb: #fff;
+  --warning-foreground: oklch(0.16 0 0);
+  --smooth-50: oklch(0.985 0 0);
+  --smooth-100: oklch(0.972 0 0);
+  --smooth-200: oklch(0.955 0 0);
+  --smooth-300: oklch(0.91 0 0);
+  --smooth-400: oklch(0.865 0 0);
+  --smooth-500: oklch(0.81 0 0);
+  --smooth-600: oklch(0.74 0 0);
+  --smooth-700: oklch(0.66 0 0);
+  --smooth-800: oklch(0.56 0 0);
+  --smooth-900: oklch(0.47 0 0);
+  --smooth-950: oklch(0.34 0 0);
+  --smooth-1000: oklch(0.16 0 0);
+}
+
+[data-theme='dark'] {
+  --bg: #000000;
+  --bg-subtle: #000000;
+  --bg-muted: #141414;
+  --surface: #0a0a0a;
+  --surface-hover: #151515;
+  --border: #1f1f1f;
+  --border-strong: #2e2e2e;
+  --border-subtle: #161616;
+
+  --text: #a3a3a3;
+  --text-strong: #fafafa;
+  --text-muted: #808080;
+  --text-inverse: #000000;
+
+  --accent: #fafafa;
+  --accent-hover: #ffffff;
+  --accent-active: #d4d4d4;
+  --accent-tint: rgba(255, 255, 255, 0.08);
+  --accent-tint-strong: rgba(255, 255, 255, 0.14);
+  --accent-contrast: #000000;
+  --accent-ring: rgba(255, 255, 255, 0.3);
+
+  --success: #4ade80;
+  --success-tint: rgba(74, 222, 128, 0.14);
+  --success-text: #86efac;
+  --success-border: rgba(74, 222, 128, 0.32);
+
+  --warning: #fbbf24;
+  --warning-tint: rgba(251, 191, 36, 0.14);
+  --warning-text: #fcd34d;
+  --warning-border: rgba(251, 191, 36, 0.32);
+
+  --danger: #f87171;
+  --danger-tint: rgba(248, 113, 113, 0.14);
+  --danger-text: #fca5a5;
+  --danger-border: rgba(248, 113, 113, 0.32);
+
+  --info: #a1a1a1;
+  --info-tint: rgba(255, 255, 255, 0.08);
+  --info-text: #d4d4d4;
+  --info-border: rgba(255, 255, 255, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 44px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Element defaults live inside @layer base so Tailwind utilities (which are
+   emitted into @layer utilities) always win. Unlayered element rules such as
+   `a { color }` would otherwise beat every utility and break component colours
+   — that is what made the dark SmoothUI buttons render with invisible labels. */
+@layer base {
+
+/* --- Reset & base ------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-subtle);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* --- Utilities --------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-skip);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* --- Scrollbars (hidden, scroll still works) --------------------------- */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge/IE */
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none; /* Chrome, Safari, Edge (Chromium) */
+}
+
+/* --- Print ------------------------------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* --- Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+} /* end @layer base */
+
+/* SmoothUI component palette for dark mode. Appended by the shadcn CLI as a
+   `.dark` class block, but this app switches themes with [data-theme='dark'],
+   so it is re-homed under that hook. Status tokens (--success/--warning/--info)
+   stay owned by the main dark block above to keep status colours monochrome-safe. */
+[data-theme='dark'] {
+  --amber: oklch(0.8 0.15 75);
+  --amber-fg: oklch(0.2 0 0);
+  --amber-hover: oklch(0.85 0.14 72);
+  --amber-ink: oklch(0.8 0.15 75);
+  --blue: oklch(0.56 0.2 256);
+  --blue-fg: #fff;
+  --blue-hover: oklch(0.5 0.2 256);
+  --blue-ink: oklch(0.7 0.15 256);
+  --brand-ink: oklch(0.72 0.2 352.53);
+  --chart-1: var(--color-brand);
+  --chart-2: oklch(0.7 0.15 250);
+  --chart-3: oklch(0.8 0.15 72);
+  --chart-4: oklch(0.82 0.1 190);
+  --chart-5: oklch(0.58 0.17 298);
+  --chart-6: oklch(0.9 0.12 125);
+  --destructive-fg: oklch(0.2 0 0);
+  --destructive-ink: oklch(0.704 0.191 22.216);
+  --green: oklch(0.73 0.16 152);
+  --green-fg: oklch(0.2 0 0);
+  --green-hover: oklch(0.79 0.15 152);
+  --green-ink: oklch(0.73 0.16 152);
+  --info-foreground: #fff;
+  --success-foreground: oklch(0.2 0 0);
+  --thumb: #fff;
+  --warning-foreground: oklch(0.2 0 0);
+  --smooth-50: oklch(0.16 0 0);
+  --smooth-100: oklch(0.21 0 0);
+  --smooth-200: oklch(0.25 0 0);
+  --smooth-300: oklch(0.3 0 0);
+  --smooth-400: oklch(0.36 0 0);
+  --smooth-500: oklch(0.41 0 0);
+  --smooth-600: oklch(0.47 0 0);
+  --smooth-700: oklch(0.55 0 0);
+  --smooth-800: oklch(0.66 0 0);
+  --smooth-900: oklch(0.74 0 0);
+  --smooth-950: oklch(0.85 0 0);
+  --smooth-1000: oklch(0.96 0 0);
+}

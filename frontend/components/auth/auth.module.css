@@ -1,0 +1,295 @@
+/* Auth — a single centred column: small header, form card, footer.
+   Monochrome and token-driven so it tracks the app theme. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-subtle);
+}
+
+/* --- Header ------------------------------------------------------------ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--content-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 24px;
+  padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.backLink:hover {
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+/* --- Body -------------------------------------------------------------- */
+.body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px 40px;
+}
+
+/* --- Card & form ------------------------------------------------------- */
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: clamp(20px, 3.5vw, 30px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* The register form lays two short fields side by side, so it gets more room
+   without turning into a long single column. */
+.cardWide {
+  max-width: 560px;
+}
+
+.title {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.form {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Two short fields (password + confirm) share a row to keep the register
+   form compact; collapses to a single column on narrow screens. */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.labelHint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.termsError {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--danger-text);
+}
+
+/* Fields carry their own bottom margin by default; inside the auth form the
+   grid gap owns spacing, so cancel it to keep the card compact. */
+.fieldCompact {
+  margin-bottom: 0;
+}
+
+.alertGap {
+  margin-top: 18px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.linkMuted {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.linkMuted:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pwToggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+
+.pwToggle:hover {
+  color: var(--text-strong);
+  background: var(--bg-muted);
+}
+
+/* Reserve room on the right so the value/placeholder never slides under the
+   password visibility toggle. */
+.inputWithToggle {
+  padding-right: 44px;
+}
+
+.switchRow {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.switchLink {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switchLink:hover {
+  text-decoration: underline;
+}
+
+/* --- Signed-in state --------------------------------------------------- */
+.signedIn {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.signedIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--success-tint);
+  color: var(--success-text);
+  margin-bottom: 6px;
+}
+
+.signedActions {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+/* --- Footer ------------------------------------------------------------ */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--content-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.footerLink {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footerLink:hover {
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .body {
+    padding-top: 16px;
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+.body {
+  margin: 0;
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: auto;
+  max-height: 460px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  tab-size: 2;
+}
+
+.key {
+  color: var(--accent);
+}
+
+.str {
+  color: var(--success-text);
+}
+
+.num {
+  color: var(--warning-text);
+}
+
+.lit {
+  color: var(--info-text);
+}

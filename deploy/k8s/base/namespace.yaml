@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cicd-pipeline
+  labels:
+    app.kubernetes.io/part-of: cicd-pipeline
+    # Both workloads are non-root with read-only root filesystems, dropped
+    # capabilities and RuntimeDefault seccomp, so the namespace enforces the
+    # "restricted" Pod Security Standard.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
