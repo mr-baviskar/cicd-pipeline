@@ -2,6 +2,7 @@
 
 # ---- Stage 1: install dependencies + generate Prisma client ----
 FROM node:26-alpine AS deps
+RUN apk add --no-cache openssl
 WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
@@ -10,6 +11,7 @@ RUN npm ci --omit=dev
 
 # ---- Stage 2: runtime ----
 FROM node:26-alpine AS runtime
+RUN apk add --no-cache openssl
 ENV NODE_ENV=production \
     PORT=3000
 
