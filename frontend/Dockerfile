@@ -13,6 +13,9 @@ RUN npm run build
 # on 8080, so the container can satisfy the "restricted" Pod Security Standard
 # (runAsNonRoot, no NET_BIND_SERVICE capability, read-only root filesystem).
 FROM nginxinc/nginx-unprivileged:1.29-alpine AS runtime
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY --from=build /app/out /usr/share/nginx/html
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]
