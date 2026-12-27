@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Generated automatically by semantic-release from Conventional Commits.
 
+## [1.0.3](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.2...v1.0.3) (2026-12-27)
+
+### Bug Fixes
+
+* **ci:** resolve deployment and security pipeline issues ([a38d3b3](https://github.com/mr-baviskar/cicd-pipeline/commit/a38d3b31d942bd6a526cfe5e1e600bb9af669407))
+
 ## [1.0.2](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.1...v1.0.2) (2026-12-27)
 
 ### Bug Fixes
