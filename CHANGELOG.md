@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Generated automatically by semantic-release from Conventional Commits.
 
+## [1.0.5](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.4...v1.0.5) (2026-12-27)
+
+### Bug Fixes
+
+* **docker:** patch backend image vulnerabilities ([fe2df7c](https://github.com/mr-baviskar/cicd-pipeline/commit/fe2df7c04677b228c66e707cc3c40fc9e69661b6))
+* **frontend:** update runtime Alpine packages ([a3d8f07](https://github.com/mr-baviskar/cicd-pipeline/commit/a3d8f0797ed1f147d8ee9fc9c6087f2fc60449a3))
+
 ## [1.0.4](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.3...v1.0.4) (2026-12-27)
 
 ### Bug Fixes
