@@ -6,7 +6,7 @@ set -e
 
 if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
   echo "[entrypoint] Applying database migrations (prisma migrate deploy)..."
-  npx prisma migrate deploy
+  ./node_modules/.bin/prisma migrate deploy
 fi
 
 exec "$@"
