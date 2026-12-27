@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Generated automatically by semantic-release from Conventional Commits.
 
+## [1.0.2](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.1...v1.0.2) (2026-12-27)
+
+### Bug Fixes
+
+* **ci:** upgrade Trivy action to v0.36.0 ([f999090](https://github.com/mr-baviskar/cicd-pipeline/commit/f9990909790b76583cb74f2e500f865664e470f2))
+
 ## [1.0.1](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.0...v1.0.1) (2026-12-27)
 
 ### Bug Fixes
