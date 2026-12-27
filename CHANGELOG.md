@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Generated automatically by semantic-release from Conventional Commits.
 
+## [1.0.4](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.3...v1.0.4) (2026-12-27)
+
+### Bug Fixes
+
+* **ci:** stabilize k6 smoke test and expose Trivy findings ([458bf64](https://github.com/mr-baviskar/cicd-pipeline/commit/458bf6424f0f618f8fa153cd63c0f2667d225bda))
+
 ## [1.0.3](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.2...v1.0.3) (2026-12-27)
 
 ### Bug Fixes
