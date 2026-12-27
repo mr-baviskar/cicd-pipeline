@@ -1,6 +1,6 @@
 # Production - Ready DevSecOps Platform
 
-[![CI](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/ci.yml)
+[![PR · CI](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/codeql.yml/badge.svg)](https://github.com/mr-baviskar/cicd-pipeline/actions/workflows/codeql.yml)
 [![Coverage](https://img.shields.io/badge/coverage-%3E80%25-brightgreen)](backend/jest.config.js)
 [![Security](https://img.shields.io/badge/security-CodeQL%20%7C%20Trivy%20%7C%20Gitleaks-blueviolet)](docs/security.md)
