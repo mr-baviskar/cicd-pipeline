@@ -2,7 +2,7 @@
 
 # ---- Stage 1: install dependencies + generate Prisma client ----
 FROM node:26-alpine AS deps
-RUN apk upgrade --no-cache && apk add --no-cache openssl
+RUN apk update && apk upgrade --no-cache && apk add --no-cache openssl
 WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
@@ -11,7 +11,8 @@ RUN npm ci --omit=dev
 
 # ---- Stage 2: runtime ----
 FROM node:26-alpine AS runtime
-RUN apk upgrade --no-cache \
+RUN apk update \
+    && apk upgrade --no-cache \
     && apk add --no-cache openssl \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production \
