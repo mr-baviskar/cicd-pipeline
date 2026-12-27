@@ -60,5 +60,5 @@ export default function (data) {
     check(stats, { 'task stats -> 200': (r) => r.status === 200 });
   });
 
-  sleep(1);
+  sleep(8);
 }

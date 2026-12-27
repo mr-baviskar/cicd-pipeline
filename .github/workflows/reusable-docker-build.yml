@@ -61,6 +61,26 @@ jobs:
           ignore-unfixed: true
           exit-code: ${{ inputs.trivy-exit-code }}
 
+      - name: Diagnose Trivy SARIF findings
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          file="trivy-${{ inputs.service }}.sarif"
+          if [ -f "$file" ]; then
+            jq -r '
+              .runs[] as $run |
+              $run.results[]? |
+              .ruleId as $id |
+              ($run.tool.driver.rules[]? | select(.id == $id)) as $rule |
+              [$id, (.level // "default"),
+               ($rule.properties.tags // [] | join(",")),
+               (.message.text // "")]
+              | @tsv
+            ' "$file"
+          else
+            echo "SARIF file not found: $file"
+          fi
+
       - name: Upload Trivy SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3

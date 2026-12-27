@@ -22,9 +22,9 @@ export const SLO_THRESHOLDS = {
   'http_req_duration{endpoint:tasks_list}': ['p(95)<250']
 };
 
-/** Unique per-VU/per-iteration email so runs never collide on the unique index. */
+/** Generate a unique email in setup and VU iterations. */
 export function uniqueEmail(prefix = 'loadtest') {
-  return `${prefix}+${Date.now()}-${__VU}-${__ITER}@example.com`;
+  return `${prefix}+${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}@example.com`;
 }
 
 /**
