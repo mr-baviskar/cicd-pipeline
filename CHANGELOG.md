@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Generated automatically by semantic-release from Conventional Commits.
 
+## [1.0.1](https://github.com/mr-baviskar/cicd-pipeline/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* **ci:** grant required reusable workflow permissions ([baeb76c](https://github.com/mr-baviskar/cicd-pipeline/commit/baeb76c547edc5f2b6f43d8441bef57d5628bebc))
+
 ## 1.0.0 (2026-12-26)
 
 ### Bug Fixes
