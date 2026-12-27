@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  security-events: write
+  pull-requests: write
 
 concurrency:
   group: pr-ci-${{ github.ref }}
