@@ -17,7 +17,7 @@ export const API_URL_KEY = 'devsecops.apiUrl';
 export const CONSENT_KEY = 'devsecops.cookieConsent';
 
 export const LOCAL_API_URL = 'http://localhost:3000';
-export const PROD_API_URL = 'https://cicd-pipeline-backend.vercel.app';
+export const PROD_API_URL = 'https://cicd-api.yashbaviskar.me/';
 
 export function isLocalHostname(hostname: string): boolean {
   return hostname === 'localhost' || hostname === '127.0.0.1';
